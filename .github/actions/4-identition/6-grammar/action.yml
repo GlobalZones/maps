@@ -30,7 +30,7 @@ runs:
       env:
         DOMAIN: "www.eq19.com"
         BASE: "D:/a/_actions/eq19/eq19/v2/.github"
-      if: ${{ env.PASS == 'true' }}
+      if: ${{ env.RUN_MODE == 'MEC30' }}
       run: |
         TARGET_WIKI="https://${{ github.actor }}:$GH_TOKEN@github.com/$TARGET_REPOSITORY.wiki.git"
         rm -rf $RUNNER_TEMP/wiki && git clone $TARGET_WIKI $RUNNER_TEMP/wiki
@@ -132,7 +132,7 @@ runs:
         
     - name: ⚧️ Rewind all jobs on failure
       shell: bash
-      if: ${{ env.PASS == 'false' }}
+      if: ${{ env.PASS == 'false' && env.RUN_MODE != 'MEC30'}}
       run: |
         if [ "$REDUCE_EPOCH" = "false" ]; then
           REDUCE_EPOCH="2"
