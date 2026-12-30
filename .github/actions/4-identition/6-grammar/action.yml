@@ -44,8 +44,8 @@ runs:
         sed -i 's|plugins_path.each|Array(["./_plugins"]).each|g' $FILE
 
         echo -e "\n$hr\nBuild Pages\n$hr"
-        #Jekyll Quick Reference https://gist.github.com/DrOctogon/bfb6e392aa5654c63d12
-        JEKYLL_GITHUB_TOKEN=$GH_TOKEN DISABLE_WHITELIST=true bundle exec jekyll build --profile --trace -t -d ./docs
+        #Jekyll Quick Reference https://gist.github.com/DrOctogon/bfb6e392aa5654c63d12          
+        JEKYLL_GITHUB_TOKEN="$GH_TOKEN" DISABLE_WHITELIST=true bundle exec jekyll build --profile --trace -t -d ./docs
 
         # Find and sed to Non binary files only
         find ./docs -type f -exec grep -Iq . {} \; -exec sed -i 's/www\.eq19\.com/eq19.github.io/g' {} +
