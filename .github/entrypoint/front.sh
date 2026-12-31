@@ -19,6 +19,7 @@ edit_file () {
     TEXT="${LINE[$i]}";
     IFS='|'; array=($TEXT); unset IFS;
     if [[ "${array[1]}" == "${NUM}" ]]; then
+      tmp="$1.tmp"
       FRONT="---\n"
       FRONT+="sort: $i\n"
       FRONT+="spin: $NUM\n"
@@ -26,13 +27,12 @@ edit_file () {
       FRONT+="suit: ${I[$NUM]}\n"  
       FRONT+="description: ${TEXT##*|}\n"
       FRONT+="---\n# ${TEXT%%|*}\n\n"
-      sed -i '' "1s|^|$FRONT|" "$1"
+      sed "1s|^|$FRONT|" "$1" > "$tmp" && mv -f "$tmp" "$1"
     fi
   done
   
   #if [[ $NUM -lt 2 || $NUM == 18 || $NUM -gt 29 ]]; then
     mv -f $1 ${1%/*}/README.md
-    #sed '1,8!d' ${1%/*}/README.md
   #fi
 
 }

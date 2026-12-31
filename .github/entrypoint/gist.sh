@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 
-hr='------------------------------------------------------------------------------------'
+hr='----------------------------------------------------------------------------------'
 
 # Clean up
 rm -rf ${runner_temp}/*dir
@@ -12,9 +12,9 @@ git clone "$1" "$runner_temp/wikidir"
 mv -f "$runner_temp/wikidir/Home.md" "$runner_temp/README.md"
 
 # Take titles from _Sidebar.md of wiki
-sed -i '' 's/0\. \[\[//g' "$runner_temp/wikidir/_Sidebar.md"
-sed -i '' 's/\]\]//g' "$runner_temp/wikidir/_Sidebar.md"
-
+sidebar="$runner_temp/wikidir/_Sidebar.md" && tmp="${sidebar}.tmp"
+sed -e 's/0\. \[\[//g' -e 's/\]\]//g' "$sidebar" > "$tmp" && mv "$tmp" "$sidebar"
+  
 # Clone gist to be put later on wiki's exponentiation and identition folders
 gh gist clone 0ce5848f7ad62dc46dedfaa430069857 ${runner_temp}/gistdir/identition/span1
 gh gist clone b32915925d9d365e2e9351f0c4ed786e ${runner_temp}/gistdir/identition/span2
